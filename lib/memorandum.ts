@@ -1,5 +1,18 @@
 /** Memorándum de inversión prellenado (versión base, editable y versionable vía Supabase). */
 
+import {
+  ARPU_FULL_STACK_USD,
+  ARPU_TODAY_USD,
+  AVG_RETENTION_MONTHS,
+  CAC_USD,
+  GROSS_MARGIN_TODAY,
+  TARGET_CLIENTS,
+  UNIT_ECONOMICS as UE,
+  fmtOneDecimal,
+  fmtPct,
+  fmtUsd,
+} from "./unitEconomics";
+
 export const MEMORANDUM_TITLE = "Memorándum de Inversión y Diagnóstico VC (Estándar 2027) — Pay Mex";
 
 export const MEMORANDUM_BASE = `MEMORÁNDUM DE INVERSIÓN Y DIAGNÓSTICO VC (ESTÁNDAR 2027)
@@ -24,21 +37,23 @@ B. Product-Channel Fit (Distribución)
 - ¿Por qué el producto encaja con este canal?: Comprar mercancía en Asia requiere confianza inicial; una vez que el comerciante recibe su primer pedido sin fricción en la app, la plataforma retiene sus siguientes órdenes de forma recurrente.
 
 C. Channel-Model Fit (Economía del CAC)
-- Ticket Promedio / ARPU: ~$3,200 USD al año en ingresos netos por comerciante activo (margen comercial + logística, escalando a $8,000 USD/año al sumar coberturas y financiamiento).
-- CAC (Costo de Adquisición de Cliente): ~$320 USD (prospección directa y onboarding personalizado).
-- CAC Payback Period: ~2 a 3 meses (Meta VC: < 12 meses).
-- Relación LTV : CAC: > 6 : 1 asumiendo retención promedio de 24 meses (Meta VC: ≥ 3:1).
+- Ticket Promedio / ARPU: ~${fmtUsd(ARPU_TODAY_USD)} USD al año en ingresos netos por comerciante activo (margen comercial + logística, escalando a ${fmtUsd(ARPU_FULL_STACK_USD)} USD/año al sumar coberturas y financiamiento).
+- Margen bruto sobre ingreso neto: ~${fmtPct(GROSS_MARGIN_TODAY, 0)} => utilidad bruta de ~${fmtUsd(UE.grossProfitPerYearUsd)} USD/año (~${fmtUsd(UE.grossProfitPerMonthUsd)} USD/mes) por comerciante.
+- CAC (Costo de Adquisición de Cliente): ~${fmtUsd(CAC_USD)} USD (prospección directa y onboarding personalizado).
+- CAC Payback Period: ~${fmtOneDecimal(UE.cacPaybackMonths)} meses sobre utilidad bruta (${fmtUsd(CAC_USD)} / ~${fmtUsd(UE.grossProfitPerMonthUsd)} mensuales) (Meta interna: < 6 meses; Meta VC: < 12 meses).
+- Relación LTV : CAC: ~${fmtOneDecimal(UE.ltvToCac)} : 1 (LTV ~${fmtUsd(UE.ltvUsd)} en utilidad bruta, asumiendo retención promedio de ${AVG_RETENTION_MONTHS} meses) (Meta interna: ≥ 4:1; Meta VC: ≥ 3:1).
+- Supuestos a validar con la cohorte fundadora: margen bruto del ${fmtPct(GROSS_MARGIN_TODAY, 0)} y retención promedio de ${AVG_RETENTION_MONTHS} meses.
 
 D. Model-Market Fit (Escalabilidad)
-- Ecuación de los $100M ARR: Necesitamos 12,500 comerciantes y pymes activas generando un ingreso neto promedio de $8,000 USD/año (combinando Trade, Safe, Bank y Solution), lo cual representa apenas el 1.2% de nuestro mercado accesible (SAM).
+- Ecuación de los $100M ARR: Necesitamos ${TARGET_CLIENTS.toLocaleString("en-US")} comerciantes y pymes activas generando un ingreso neto promedio de ${fmtUsd(ARPU_FULL_STACK_USD)} USD/año (combinando Trade, Safe, Bank y Solution) = ${fmtUsd(UE.targetArrUsd)} USD ARR, equivalente a ~${fmtPct(UE.targetShareOfSam)} del SAM ($18B USD) en valor.
 
 3. MÉTRICAS DE EFICIENCIA Y GOBERNANZA (EXIGENCIAS 2027)
 | Indicador Clave | Estado Actual (Base 13 Usuarios) | Meta Estándar VC 2027 (Serie A) |
 |---|---|---|
-| ARR / Ingresos Anualizados | ~$41,600 USD run-rate inicial (13 usuarios) | Crecimiento > 3x anual hacia $2.5M+ ARR |
-| Margen Bruto (%) | ~28% en comercio físico / >78% proyectado en capas SaaS y Safe | > 75% combinado en módulos digitales y riesgo |
+| ARR / Ingresos Anualizados | ~${fmtUsd(UE.runRateArrUsd)} USD run-rate inicial (13 usuarios × ${fmtUsd(ARPU_TODAY_USD)}) | Crecimiento > 3x anual hacia $2.5M+ ARR |
+| Margen Bruto (%) | ~${fmtPct(GROSS_MARGIN_TODAY, 0)} sobre ingreso neto en comercio físico / >78% proyectado en capas SaaS y Safe | > 75% combinado en módulos digitales y riesgo |
 | Net Dollar Retention (NDR) | En medición (expansión por tamaño de pedido y cross-sell) | > 110% (expansión dentro de clientes actuales) |
-| Burn Multiple | < 1.0x (operación autofinanciada por margen comercial) | < 1.5x (Capital quemado / Nuevo ARR) |
+| Burn Multiple | < 1.0x (operación autofinanciada por margen comercial) | < 1.5x estándar VC; meta interna < 1.2x (Capital quemado / Nuevo ARR) |
 | ARR por Empleado | Operación ultra-ligera automatizada con agentes KiiLONOVA | > $250k USD (Alta automatización) |
 
 4. RIESGOS CLAVE Y PLAN DE MITIGACIÓN

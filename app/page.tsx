@@ -1,4 +1,5 @@
 import { ArrSimulator } from "@/components/ArrSimulator";
+import { BrandIcon } from "@/components/BrandLogo";
 import { Evolution } from "@/components/Evolution";
 import { FourFits } from "@/components/FourFits";
 import { Header } from "@/components/Header";
@@ -50,7 +51,10 @@ export default function HomePage() {
       </main>
       <footer className="border-t border-slate-200 py-10 dark:border-slate-800">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 font-mono text-xs text-slate-500">
-          <span>© 2026 Pay Mex · Trade · Safe · Bank · Solution · Orquestado por KiiLONOVA</span>
+          <span className="flex items-center gap-3">
+            <BrandIcon className="h-8 w-auto" />
+            © 2026 Pay Mex · Trade · Safe · Bank · Solution · Orquestado por KiiLONOVA
+          </span>
           <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-emerald">
             pay-mex-swarm.vercel.app
           </a>
