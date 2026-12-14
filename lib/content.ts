@@ -1,5 +1,7 @@
 /** Contenido editorial del sitio. Fuente única para las secciones. */
 
+import { CAC_USD, UNIT_ECONOMICS as UE, fmtOneDecimal, fmtPct, fmtUsd } from "./unitEconomics";
+
 export const APP_URL = "https://pay-mex-swarm.vercel.app";
 
 export const NAV_ITEMS = [
@@ -122,7 +124,7 @@ export const FOUR_FITS: readonly Fit[] = [
       },
       {
         label: "Adquisición",
-        text: "CAC objetivo < $350 USD basado en prospección directa enfocada y referidos de nuestros 13 clientes actuales, buscando un CAC Payback menor a 3 meses (desde la primera o segunda importación del cliente).",
+        text: `CAC de ~${fmtUsd(CAC_USD)} USD (meta < $350) basado en prospección directa enfocada y referidos de nuestros 13 clientes actuales. CAC Payback estimado de ~${fmtOneDecimal(UE.cacPaybackMonths)} meses sobre utilidad bruta y LTV:CAC de ~${fmtOneDecimal(UE.ltvToCac)}:1 (meta interna: payback < 6 meses, LTV:CAC ≥ 4:1).`,
       },
     ],
   },
@@ -137,7 +139,7 @@ export const FOUR_FITS: readonly Fit[] = [
       },
       {
         label: "Ecuación objetivo",
-        text: "12,500 comerciantes y pymes activas realizando compras recurrentes, coberturas cambiarias (Safe) y pagos (Bank) con un ingreso neto promedio de $8,000 USD/año = $100,000,000 USD ARR (menos del 1.5% de las pymes importadoras y comercializadoras en México).",
+        text: `12,500 comerciantes y pymes activas realizando compras recurrentes, coberturas cambiarias (Safe) y pagos (Bank) con un ingreso neto promedio de $8,000 USD/año = $100,000,000 USD ARR (~${fmtPct(UE.targetShareOfSam)} del SAM de $18B USD en valor).`,
       },
     ],
   },
