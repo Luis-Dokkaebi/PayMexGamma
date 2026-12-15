@@ -9,12 +9,14 @@ import { Memorandum } from "@/components/Memorandum";
 import { Section } from "@/components/Section";
 import { Vc2027 } from "@/components/Vc2027";
 import { APP_URL } from "@/lib/content";
+import { OrquestacionN4 } from "@/components/OrquestacionN4";
 
 export default function HomePage() {
   return (
     <>
       <Header />
       <main>
+        <OrquestacionN4 sitio="Pay Mex Gamma" modulo="Memorándum y evolución autoevolutiva" />
         <Hero />
         <Evolution />
         <Section
