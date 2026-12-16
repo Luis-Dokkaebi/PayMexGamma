@@ -10,12 +10,14 @@ import { Section } from "@/components/Section";
 import { Vc2027 } from "@/components/Vc2027";
 import { APP_URL } from "@/lib/content";
 import { OrquestacionN4 } from "@/components/OrquestacionN4";
+import { VentureN4 } from "@/components/VentureN4";
 
 export default function HomePage() {
   return (
     <>
       <Header />
       <main>
+        <VentureN4 venture="09" />
         <OrquestacionN4 sitio="Pay Mex Gamma" modulo="Memorándum y evolución autoevolutiva" />
         <Hero />
         <Evolution />
